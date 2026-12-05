@@ -1,0 +1,1042 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dipu's Magical Beauty World 💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --pink:#ff8fb5;
+  --hot:#ed5797;
+  --light:#ffe4ed;
+  --purple:#c6b0f5;
+  --yellow:#ffe7a7;
+  --cream:#fffaf3;
+  --dark:#784568;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Baloo 2',sans-serif;
+  color:var(--dark);
+  background:#fff0f5;
+  overflow-x:hidden;
+}
+button{font-family:inherit;cursor:pointer}
+button:active{transform:scale(.96)}
+.hidden{display:none!important}
+#game{display:none}
+.scene{
+  min-height:100vh;
+  position:relative;
+  overflow:hidden;
+  padding:24px 5% 55px;
+  display:none;
+  animation:sceneIn .65s ease both;
+}
+.scene.active{display:block}
+@keyframes sceneIn{
+  from{opacity:0;transform:translateY(18px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes float{
+  0%,100%{transform:translateY(0) rotate(-4deg)}
+  50%{transform:translateY(-15px) rotate(4deg)}
+}
+@keyframes bounce{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+}
+@keyframes wiggle{
+  0%,100%{transform:rotate(-5deg)}
+  50%{transform:rotate(5deg)}
+}
+@keyframes sparkle{
+  0%,100%{opacity:.3;transform:scale(.7)}
+  50%{opacity:1;transform:scale(1.25)}
+}
+@keyframes heartUp{
+  to{transform:translateY(-180px) scale(1.8);opacity:0}
+}
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(700deg);opacity:0}
+}
+@keyframes reveal{
+  from{opacity:0;transform:scale(.75) rotate(-5deg);filter:blur(10px)}
+  to{opacity:1;transform:scale(1) rotate(0);filter:blur(0)}
+}
+@keyframes curtain{
+  from{transform:scaleX(1)}
+  to{transform:scaleX(0);opacity:0}
+}
+@keyframes doorOpen{
+  to{transform:scaleX(0);opacity:0}
+}
+@keyframes twinkle{
+  0%,100%{opacity:.3;transform:scale(.7)}
+  50%{opacity:1;transform:scale(1.3)}
+}
+.bg-dots{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(#fff 2px,transparent 2px);
+  background-size:36px 36px;opacity:.4;
+}
+.bubble{
+  position:absolute;border-radius:50%;
+  background:#fff9;pointer-events:none;
+  animation:float 5s ease-in-out infinite;
+}
+.topbar{
+  position:relative;z-index:5;
+  display:flex;justify-content:space-between;
+  align-items:center;gap:12px;margin-bottom:24px;
+}
+.brand{
+  font-family:'Fredoka',sans-serif;
+  font-size:23px;color:#e94e91;font-weight:700;
+}
+.pill{
+  border:2px solid white;background:#ffffffb8;
+  padding:7px 16px;border-radius:30px;
+  font-size:13px;font-weight:800;
+}
+.heading{text-align:center;position:relative;z-index:2}
+.heading h1{
+  font-family:'Fredoka',sans-serif;
+  font-size:clamp(32px,6vw,54px);
+  color:#e94e91;line-height:1.15;
+}
+.heading p{font-size:16px;color:#986789;margin-top:8px}
+.primary{
+  border:0;border-radius:35px;padding:13px 27px;
+  background:linear-gradient(120deg,#ff78a9,#f3a0ca);
+  color:white;font-size:17px;font-weight:800;
+  box-shadow:0 7px 0 #d95b91,0 12px 25px #e88bb566;
+  transition:.2s;
+}
+.primary:hover{transform:translateY(-3px)}
+.secondary{
+  border:2px solid white;background:#fff9;
+  border-radius:30px;padding:10px 22px;
+  color:#a24b7b;font-weight:800;font-size:15px;
+}
+.dialogue{
+  background:white;border:3px solid #ffd2e2;
+  border-radius:22px;padding:13px 18px;
+  color:#85476f;font-weight:700;
+  box-shadow:0 5px 15px #a64b7b17;
+  text-align:center;
+}
+.progress{
+  width:100%;height:11px;background:#fff;
+  border-radius:20px;overflow:hidden;margin:12px 0 22px;
+}
+.progress div{
+  height:100%;width:0%;
+  background:linear-gradient(90deg,#ff8eb9,#b69bf9);
+  border-radius:20px;transition:width .5s;
+}
+.options{
+  display:flex;flex-wrap:wrap;justify-content:center;
+  gap:12px;margin:18px auto;max-width:650px;
+}
+.option{
+  border:3px solid white;background:#fff9;
+  border-radius:18px;padding:12px 15px;
+  min-width:90px;color:#8c4a76;font-weight:800;
+  box-shadow:0 4px 12px #a84c7515;transition:.2s;
+}
+.option:hover{transform:translateY(-5px)}
+.option.selected{
+  border-color:#ed68a0;background:#ffe2ed;
+  box-shadow:0 0 0 3px #ed68a033;
+}
+.next-row{text-align:center;margin:25px 0 20px}
+.next-row button{margin:5px}
+
+/* SECRET ENTRY */
+#gate{
+  min-height:100vh;display:flex;align-items:center;
+  justify-content:center;padding:20px;
+  position:relative;overflow:hidden;
+  background:linear-gradient(145deg,#ffd4e4,#ffeec7 55%,#dfd4ff);
+}
+.gate-card{
+  position:relative;z-index:2;text-align:center;
+  background:#fffdf5ef;border:5px solid white;
+  border-radius:35px;padding:40px 25px;
+  width:min(450px,100%);
+  box-shadow:0 25px 60px #c86d9940;
+}
+.gate-icon{font-size:70px;animation:bounce 2s infinite}
+.gate-card h1{
+  font-family:'Fredoka';font-size:38px;
+  color:#e94e91;line-height:1.1;margin:15px 0;
+}
+.gate-card p{color:#9b6384;margin:12px 0 23px}
+.secret-input{
+  background:#fff0f5;border:3px dashed #f29abc;
+  padding:14px;border-radius:15px;
+  font-size:20px;font-weight:800;
+  color:#e34d90;letter-spacing:5px;
+  width:100%;text-align:center;margin-bottom:20px;
+  outline:none;
+}
+.secret-input::placeholder{color:#d79ab5;letter-spacing:1px;font-size:15px}
+.gate-card .primary{width:100%}
+.gate-error{color:#e34d90;margin-top:12px;font-weight:700;min-height:25px}
+
+/* WELCOME */
+.welcome{
+  min-height:calc(100vh - 100px);
+  display:flex;align-items:center;justify-content:center;
+  flex-wrap:wrap;gap:25px;position:relative;z-index:2;
+}
+.welcome-text{flex:1 1 300px;text-align:center}
+.welcome-text h1{
+  font-family:'Fredoka';font-size:clamp(40px,7vw,75px);
+  line-height:1.08;color:#e94e91;
+}
+.welcome-text p{font-size:18px;color:#966486;margin:20px auto;max-width:450px}
+.room{
+  flex:1 1 300px;max-width:480px;height:420px;
+  background:linear-gradient(#fbd7e7,#ffecc8);
+  border:9px solid white;border-radius:35px;
+  position:relative;overflow:hidden;
+  box-shadow:0 20px 40px #bc71992b;
+}
+.room-mirror{
+  position:absolute;width:170px;height:220px;
+  left:50%;top:38px;transform:translateX(-50%);
+  background:#f9c1d7;border:9px solid white;
+  border-radius:90px 90px 30px 30px;
+  box-shadow:inset 0 0 25px #fff9,0 8px 20px #bd759b44;
+}
+.room-mirror:after{
+  content:"✦";position:absolute;top:10px;right:15px;
+  color:white;font-size:25px;animation:sparkle 1.5s infinite;
+}
+.vanity{
+  position:absolute;bottom:50px;left:8%;width:84%;
+  height:95px;background:#f7b3ce;border:8px solid white;
+  border-radius:18px;box-shadow:0 12px 0 #d783a7;
+}
+.vanity:before{
+  content:"💄  🪞  💗  🧴";
+  position:absolute;top:-55px;left:0;width:100%;
+  text-align:center;font-size:29px;
+}
+.stool{
+  position:absolute;bottom:12px;left:40%;
+  width:20%;height:38px;border-radius:50%;
+  background:#d88bb3;border:5px solid white;
+}
+
+/* CARTOON CHARACTER */
+.avatar-area{
+  display:flex;justify-content:center;align-items:center;
+  min-height:245px;margin:15px auto;position:relative;
+}
+.girl{
+  position:relative;width:155px;height:210px;
+  transition:.4s;filter:drop-shadow(0 9px 5px #a35d8122);
+}
+.girl .hair-back{
+  position:absolute;left:20px;top:8px;width:115px;height:155px;
+  border-radius:55px 55px 35px 35px;background:#543047;z-index:1;
+}
+.girl .face{
+  position:absolute;left:34px;top:32px;width:88px;height:105px;
+  border-radius:45% 45% 48% 48%;background:#ffdfbd;z-index:2;
+  box-shadow:inset -5px -4px #efbd9e;
+}
+.girl .fringe{
+  position:absolute;z-index:3;top:18px;left:32px;
+  width:92px;height:52px;background:#543047;
+  border-radius:60% 60% 35% 20%;transform:rotate(-4deg);
+}
+.girl .eye{
+  position:absolute;top:48px;width:9px;height:13px;
+  background:#543047;border-radius:50%;
+}
+.girl .eye.left{left:21px}
+.girl .eye.right{right:21px}
+.girl .blush{
+  position:absolute;top:69px;width:17px;height:9px;
+  border-radius:50%;background:#f58d9e;opacity:.15;
+}
+.girl .blush.left{left:9px}
+.girl .blush.right{right:9px}
+.girl .nose{
+  position:absolute;top:68px;left:42px;width:5px;height:5px;
+  border-radius:50%;background:#d88d7d;
+}
+.girl .mouth{
+  position:absolute;left:35px;top:79px;width:18px;height:8px;
+  border-radius:0 0 15px 15px;background:#d96883;transition:.3s;
+}
+.girl .body{
+  position:absolute;z-index:2;top:125px;left:24px;
+  width:105px;height:85px;border-radius:35px 35px 15px 15px;
+  background:#f28db6;border:4px solid white;
+}
+.girl .neck{
+  position:absolute;z-index:2;top:120px;left:68px;
+  width:20px;height:20px;background:#ffdfbd;
+}
+.girl .ear{
+  position:absolute;top:68px;width:14px;height:20px;
+  background:#ffdfbd;border-radius:50%;z-index:2;
+}
+.girl .ear.left{left:27px}
+.girl .ear.right{right:27px}
+.girl .crown{
+  position:absolute;top:-8px;left:50px;z-index:4;
+  font-size:0;transition:.3s;
+}
+.girl .necklace{
+  position:absolute;top:132px;left:50px;z-index:5;
+  font-size:0;transition:.3s;
+}
+.girl .earrings{
+  position:absolute;top:83px;left:20px;z-index:5;
+  font-size:0;transition:.3s;
+}
+.girl .hair-style{
+  position:absolute;z-index:4;top:0;left:5px;
+  font-size:0;transition:.3s;
+}
+.girl.lipstick .mouth{height:10px}
+.girl.blush-on .blush{opacity:.8}
+.girl.crown-on .crown{font-size:30px}
+.girl.necklace-on .necklace{font-size:20px}
+.girl.earrings-on .earrings{font-size:17px}
+.girl.hair-on .hair-style{font-size:28px}
+.girl.dress-purple .body{background:#b99be9}
+.girl.dress-yellow .body{background:#ffcf66}
+.girl.dress-pink .body{background:#f16b91}
+.girl.dress-blue .body{background:#82bde8}
+.preview{
+  background:linear-gradient(145deg,#ffe2ed,#fff3d6);
+  border:5px solid white;border-radius:30px;
+  min-height:320px;display:flex;align-items:center;
+  justify-content:center;flex-direction:column;
+  box-shadow:0 10px 25px #a954801c;
+}
+.preview-label{font-weight:800;color:#b35c86;margin-top:12px}
+.tool-panel{
+  background:#ffffffbd;border:4px solid white;
+  padding:22px;border-radius:25px;
+  box-shadow:0 10px 25px #a954801c;
+}
+.tool-panel h3{font-family:'Fredoka';font-size:23px;color:#e94e91}
+.tool-panel p{font-size:14px;color:#9b6485;margin:5px 0 15px}
+.makeup-layout{
+  max-width:900px;margin:25px auto;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:25px;align-items:center;
+}
+.color-choice{
+  width:47px;height:47px;border:4px solid white;
+  border-radius:50%;box-shadow:0 3px 8px #0002;transition:.2s;
+}
+.color-choice:hover{transform:scale(1.15)}
+.tool-grid{display:flex;flex-wrap:wrap;gap:12px;margin:15px 0}
+.dress-card{
+  width:105px;height:125px;border:3px solid white;
+  border-radius:20px;background:#fff9;
+  font-size:47px;display:flex;align-items:center;
+  justify-content:center;flex-direction:column;
+  color:#a75b85;transition:.25s;
+}
+.dress-card small{font-size:12px;font-weight:800}
+.dress-card.selected{border-color:#e94e91;background:#ffe1ed}
+
+/* FINAL TRANSFORMATION */
+.final-stage{
+  max-width:900px;margin:28px auto;
+  padding:25px 15px 35px;min-height:510px;
+  position:relative;overflow:hidden;
+  background:linear-gradient(#f8d4e7,#fff0c9);
+  border:8px solid white;border-radius:35px;
+  box-shadow:0 15px 35px #b05e8328;
+  display:flex;flex-direction:column;
+  justify-content:center;align-items:center;
+}
+.final-stage:before{
+  content:"";position:absolute;bottom:0;width:100%;
+  height:100px;background:#f5b7d0;border-radius:50% 50% 0 0;
+}
+.final-characters{position:relative;z-index:2}
+.final-text{position:relative;z-index:3;text-align:center}
+.final-text h2{font-family:'Fredoka';font-size:clamp(30px,5vw,44px);color:#e94e91}
+.final-text p{color:#935e7d;margin:8px 0 16px}
+.final-photo{
+  display:none;position:relative;z-index:4;
+  width:min(330px,78vw);height:400px;
+  object-fit:cover;object-position:center;
+  border:10px solid white;border-radius:25px;
+  box-shadow:0 15px 35px #a44e792e;
+  animation:reveal 1.4s ease both;
+}
+.final-photo.show{display:block}
+.transformation-cover{
+  position:absolute;inset:0;z-index:5;
+  background:linear-gradient(135deg,#ff8fb5,#f5c8df,#c5aaf5);
+  display:none;align-items:center;justify-content:center;
+  text-align:center;color:white;
+  font-family:'Fredoka';font-size:30px;
+}
+.transformation-cover.show{display:flex}
+.transformation-cover.open{animation:doorOpen 1.3s forwards}
+
+/* GALLERY */
+.gallery-section{
+  background:linear-gradient(135deg,#ffe2ec,#fff0d1,#e9ddff);
+}
+.gallery-grid{
+  max-width:1100px;margin:35px auto;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+}
+.gallery-card{
+  background:white;padding:10px;border-radius:18px;
+  box-shadow:0 10px 25px #a85a8420;
+  transition:.3s;overflow:hidden;
+}
+.gallery-card:hover{transform:translateY(-7px) rotate(1deg)}
+.gallery-card img{
+  display:block;width:100%;height:270px;
+  object-fit:cover;border-radius:12px;background:#f9dce8;
+}
+.gallery-card p{
+  text-align:center;color:#a0527c;font-weight:800;padding:9px 3px 3px;
+}
+.gallery-card:last-child{border:3px solid #f5a1c2}
+.gallery-note{
+  text-align:center;max-width:600px;margin:0 auto;
+  color:#966486;line-height:1.7;
+}
+.gallery-card img.zoomable{cursor:zoom-in}
+.lightbox{
+  position:fixed;inset:0;z-index:100;
+  background:#281b2ddd;display:none;
+  align-items:center;justify-content:center;padding:20px;
+}
+.lightbox.show{display:flex}
+.lightbox img{
+  max-width:90vw;max-height:85vh;
+  object-fit:contain;border:8px solid white;border-radius:15px;
+}
+.lightbox button{
+  position:absolute;top:20px;right:25px;
+  background:white;border:0;border-radius:50%;
+  width:42px;height:42px;font-size:25px;
+}
+
+/* EFFECTS */
+.heart{
+  position:fixed;z-index:80;pointer-events:none;
+  animation:heartUp 1.5s ease-out forwards;
+}
+.confetti{
+  position:fixed;top:-20px;z-index:90;pointer-events:none;
+  animation:fall var(--duration) linear forwards;
+}
+.music-btn{
+  position:fixed;bottom:18px;right:18px;z-index:60;
+  width:48px;height:48px;border-radius:50%;
+  border:2px solid white;color:#e94e91;
+  background:#fff9;font-size:21px;box-shadow:0 5px 20px #a65c7a30;
+}
+footer{text-align:center;padding:28px;color:#a77a99;font-size:12px}
+@media(max-width:650px){
+  .makeup-layout{grid-template-columns:1fr}
+  .preview{min-height:275px}
+  .topbar{flex-wrap:wrap}
+  .room{height:360px}
+  .gallery-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .gallery-card img{height:190px}
+  .next-row button{margin:5px}
+}
+@media(max-width:380px){
+  .gallery-grid{grid-template-columns:1fr 1fr}
+  .gallery-card img{height:155px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- SECRET DATE ENTRY -->
+<div id="gate">
+  <div class="bubble" style="width:100px;height:100px;top:8%;left:8%"></div>
+  <div class="bubble" style="width:65px;height:65px;bottom:12%;right:8%;animation-delay:1s"></div>
+
+  <div class="gate-card">
+    <div class="gate-icon">💄</div>
+    <div style="font-weight:800;color:#b56b91;letter-spacing:3px">WELCOME TO</div>
+    <h1>DIPU'S<br>BEAUTY WORLD</h1>
+    <p>A magical little world made just for you!<br>Enter your secret date to unlock it.</p>
+
+    <input id="dateInput" class="secret-input"
+           type="password" inputmode="numeric"
+           placeholder="Enter secret date">
+
+    <button class="primary" onclick="enterWorld()">
+      Open My Beauty World 💗
+    </button>
+    <div id="gateError" class="gate-error"></div>
+  </div>
+</div>
+
+<div id="game">
+
+<!-- WELCOME -->
+<section id="welcome" class="scene active"
+ style="background:linear-gradient(135deg,#ffe0ec,#fff1ce,#e8ddff)">
+ <div class="bg-dots"></div>
+ <div class="topbar">
+   <div class="brand">🎀 Dipu's Beauty World</div>
+   <div class="pill">✨ Special Edition</div>
+ </div>
+
+ <div class="welcome">
+   <div class="welcome-text">
+     <div class="pill">A little world of magic</div>
+     <h1>Hey, Beautiful!<br>Welcome to your<br>Dream World 💗</h1>
+     <p>
+       आज तुम्हारा दिन है! आज makeup होगा, styling होगी,
+       shopping होगी और बहुत सारी मस्ती होगी।
+     </p>
+     <div class="dialogue" style="margin:20px auto;max-width:400px">
+       🐻 Hello Dipu! Your beauty adventure is waiting!
+     </div>
+     <button class="primary" onclick="showScene('makeup')">
+       Let's Get Ready! 💄
+     </button>
+   </div>
+
+   <div class="room">
+     <div class="room-mirror"></div>
+     <div class="vanity"></div>
+     <div class="stool"></div>
+     <div style="position:absolute;top:15px;left:20px;font-size:40px;animation:wiggle 2s infinite">🎀</div>
+     <div style="position:absolute;right:20px;top:18px;font-size:35px;animation:float 3s infinite">🌸</div>
+   </div>
+ </div>
+</section>
+
+<!-- MAKEUP -->
+<section id="makeup" class="scene"
+ style="background:linear-gradient(135deg,#ffe0eb,#fff1d8)">
+ <div class="topbar">
+   <div class="brand">💄 Makeup Studio</div><div class="pill">Step 1 of 4</div>
+ </div>
+ <div class="heading">
+   <h1>Time for Some Makeup!</h1>
+   <p>Choose your favourite makeup look.</p>
+ </div>
+ <div class="progress"><div id="progress1"></div></div>
+
+ <div class="makeup-layout">
+   <div class="preview">
+     <div class="girl" id="girl1">
+       <div class="hair-back"></div><div class="neck"></div>
+       <div class="ear left"></div><div class="ear right"></div>
+       <div class="face">
+         <div class="eye left"></div><div class="eye right"></div>
+         <div class="blush left"></div><div class="blush right"></div>
+         <div class="nose"></div><div class="mouth"></div>
+       </div>
+       <div class="fringe"></div><div class="body"></div>
+       <div class="crown"></div><div class="necklace"></div>
+       <div class="earrings"></div><div class="hair-style"></div>
+     </div>
+     <div class="preview-label">Your Cartoon Look 💗</div>
+   </div>
+
+   <div class="tool-panel">
+     <h3>💋 Choose Lipstick</h3>
+     <p>Pick the shade you love.</p>
+     <div class="tool-grid">
+       <button class="color-choice" style="background:#ef416e" onclick="lip('#ef416e',this)"></button>
+       <button class="color-choice" style="background:#bb275c" onclick="lip('#bb275c',this)"></button>
+       <button class="color-choice" style="background:#fa8e9f" onclick="lip('#fa8e9f',this)"></button>
+       <button class="color-choice" style="background:#9f355f" onclick="lip('#9f355f',this)"></button>
+     </div>
+     <h3>🌸 Blush</h3>
+     <p>Add a little rosy glow.</p>
+     <button class="secondary" onclick="blush()">Apply Blush 🌸</button>
+     <h3 style="margin-top:22px">✨ Extra Glow</h3>
+     <p>Give your look a little sparkle.</p>
+     <button class="secondary" onclick="sparkle()">Add Sparkles ✨</button>
+   </div>
+ </div>
+ <div class="next-row">
+   <div class="dialogue" id="makeupMsg" style="max-width:440px;margin:0 auto 18px">
+     💗 Choose your favourite shades!
+   </div>
+   <button class="primary" onclick="showScene('hair')">Next: Hair Studio ➜</button>
+ </div>
+</section>
+
+<!-- HAIR -->
+<section id="hair" class="scene"
+ style="background:linear-gradient(135deg,#e9dcff,#ffe0ed)">
+ <div class="topbar">
+   <div class="brand">💇‍♀️ Hair Studio</div><div class="pill">Step 2 of 4</div>
+ </div>
+ <div class="heading">
+   <h1>Let's Style Your Hair!</h1>
+   <p>A new hairstyle, a new look. Which one is your favourite?</p>
+ </div>
+ <div class="progress"><div id="progress2"></div></div>
+
+ <div class="makeup-layout">
+   <div class="preview">
+     <div class="girl" id="girl2">
+       <div class="hair-back"></div><div class="neck"></div>
+       <div class="ear left"></div><div class="ear right"></div>
+       <div class="face">
+         <div class="eye left"></div><div class="eye right"></div>
+         <div class="blush left"></div><div class="blush right"></div>
+         <div class="nose"></div><div class="mouth"></div>
+       </div>
+       <div class="fringe"></div><div class="body"></div>
+       <div class="crown"></div><div class="necklace"></div>
+       <div class="earrings"></div><div class="hair-style"></div>
+     </div>
+     <div class="preview-label">Your New Hairstyle 💕</div>
+   </div>
+   <div class="tool-panel">
+     <h3>Choose Your Hairstyle</h3>
+     <p>Tap a style to try it out.</p>
+     <div class="options">
+       <button class="option" onclick="hair('🎀',this)">🎀<br>Bow Style</button>
+       <button class="option" onclick="hair('🌸',this)">🌸<br>Flower Style</button>
+       <button class="option" onclick="hair('👑',this)">👑<br>Princess</button>
+       <button class="option" onclick="hair('✨',this)">✨<br>Party Style</button>
+     </div>
+     <div class="dialogue" id="hairMsg">🐻 You look prettier already!</div>
+   </div>
+ </div>
+ <div class="next-row">
+   <button class="secondary" onclick="showScene('makeup')">← Back</button>
+   <button class="primary" onclick="showScene('fashion')">Next: Fashion Boutique ➜</button>
+ </div>
+</section>
+
+<!-- FASHION -->
+<section id="fashion" class="scene"
+ style="background:linear-gradient(135deg,#ffe3e9,#fff0c6)">
+ <div class="topbar">
+   <div class="brand">👗 Fashion Boutique</div><div class="pill">Step 3 of 4</div>
+ </div>
+ <div class="heading">
+   <h1>Pick Your Dream Outfit!</h1>
+   <p>Choose a dress for your special birthday look.</p>
+ </div>
+ <div class="progress"><div id="progress3"></div></div>
+
+ <div class="makeup-layout">
+   <div class="preview">
+     <div class="girl" id="girl3">
+       <div class="hair-back"></div><div class="neck"></div>
+       <div class="ear left"></div><div class="ear right"></div>
+       <div class="face">
+         <div class="eye left"></div><div class="eye right"></div>
+         <div class="blush left"></div><div class="blush right"></div>
+         <div class="nose"></div><div class="mouth"></div>
+       </div>
+       <div class="fringe"></div><div class="body"></div>
+       <div class="crown"></div><div class="necklace"></div>
+       <div class="earrings"></div><div class="hair-style"></div>
+     </div>
+     <div class="preview-label">Your Birthday Outfit 👗</div>
+   </div>
+   <div class="tool-panel">
+     <h3>Which dress will you wear?</h3>
+     <p>Tap any outfit to try it on.</p>
+     <div class="options">
+       <button class="dress-card" onclick="dress('dress-pink',this)">👗<small>Pink</small></button>
+       <button class="dress-card" onclick="dress('dress-purple',this)">👗<small>Lavender</small></button>
+       <button class="dress-card" onclick="dress('dress-yellow',this)">👗<small>Golden</small></button>
+       <button class="dress-card" onclick="dress('dress-blue',this)">👗<small>Sky Blue</small></button>
+     </div>
+     <div class="dialogue" id="dressMsg">💗 Your birthday look is coming together!</div>
+   </div>
+ </div>
+ <div class="next-row">
+   <button class="secondary" onclick="showScene('hair')">← Back</button>
+   <button class="primary" onclick="showScene('accessories')">Next: Accessories ➜</button>
+ </div>
+</section>
+
+<!-- ACCESSORIES -->
+<section id="accessories" class="scene"
+ style="background:linear-gradient(135deg,#fff0cf,#f4dfff)">
+ <div class="topbar">
+   <div class="brand">💎 Accessories Room</div><div class="pill">Step 4 of 4</div>
+ </div>
+ <div class="heading">
+   <h1>Now, the Finishing Touch!</h1>
+   <p>Choose your favourite accessories to complete the look.</p>
+ </div>
+ <div class="progress"><div id="progress4"></div></div>
+
+ <div class="makeup-layout">
+   <div class="preview">
+     <div class="girl" id="girl4">
+       <div class="hair-back"></div><div class="neck"></div>
+       <div class="ear left"></div><div class="ear right"></div>
+       <div class="face">
+         <div class="eye left"></div><div class="eye right"></div>
+         <div class="blush left"></div><div class="blush right"></div>
+         <div class="nose"></div><div class="mouth"></div>
+       </div>
+       <div class="fringe"></div><div class="body"></div>
+       <div class="crown"></div><div class="necklace"></div>
+       <div class="earrings"></div><div class="hair-style"></div>
+     </div>
+     <div class="preview-label">Almost Ready, Dipu! ✨</div>
+   </div>
+   <div class="tool-panel">
+     <h3>Pick Your Accessories</h3>
+     <p>You can choose more than one!</p>
+     <div class="options">
+       <button class="option" onclick="accessory('crown-on',this)">👑<br>Crown</button>
+       <button class="option" onclick="accessory('necklace-on',this)">📿<br>Necklace</button>
+       <button class="option" onclick="accessory('earrings-on',this)">💎<br>Earrings</button>
+       <button class="option" onclick="perfume(this)">🧴<br>Perfume</button>
+     </div>
+     <div class="dialogue" id="accessoryMsg">🐻 Just one more step to your grand entrance!</div>
+   </div>
+ </div>
+ <div class="next-row">
+   <button class="secondary" onclick="showScene('fashion')">← Back</button>
+   <button class="primary" onclick="showScene('final')">Reveal My Look! 💗</button>
+ </div>
+</section>
+
+<!-- FINAL TRANSFORMATION -->
+<section id="final" class="scene"
+ style="background:linear-gradient(145deg,#ffcee0,#ffeec9,#e7d8ff)">
+ <div class="topbar">
+   <div class="brand">🎉 The Grand Celebration</div>
+   <div class="pill">Made for Dipu Singh</div>
+ </div>
+ <div class="heading">
+   <h1>Your Magical Transformation!</h1>
+   <p>From a little cartoon makeover to the real birthday star.</p>
+ </div>
+
+ <div class="final-stage">
+   <div class="final-characters" id="cartoonFinal">
+     <div class="avatar-area">
+       <div class="girl" id="finalGirl">
+         <div class="hair-back"></div><div class="neck"></div>
+         <div class="ear left"></div><div class="ear right"></div>
+         <div class="face">
+           <div class="eye left"></div><div class="eye right"></div>
+           <div class="blush left"></div><div class="blush right"></div>
+           <div class="nose"></div><div class="mouth"></div>
+         </div>
+         <div class="fringe"></div><div class="body"></div>
+         <div class="crown"></div><div class="necklace"></div>
+         <div class="earrings"></div><div class="hair-style"></div>
+       </div>
+     </div>
+   </div>
+
+   <img id="finalPhoto" class="final-photo" src="E.png" alt="Dipu Singh - Final Birthday Look">
+
+   <div class="final-text" id="finalText">
+     <h2>Look at You, Gorgeous! 💗</h2>
+     <p>Your makeover is complete. Are you ready for the big reveal?</p>
+     <button class="primary" onclick="transformToDipu()">Reveal the Birthday Star ✨</button>
+   </div>
+
+   <div class="transformation-cover" id="cover">
+     <div>✨ A little magic for Dipu Singh ✨</div>
+   </div>
+ </div>
+
+ <div class="heading" style="margin:20px auto">
+   <button class="secondary" onclick="showScene('accessories')">← Back to Accessories</button>
+   <button class="primary" onclick="showScene('gallery')">See Your Photo Gallery ➜</button>
+ </div>
+</section>
+
+<!-- PHOTO GALLERY -->
+<section id="gallery" class="scene gallery-section">
+ <div class="topbar">
+   <div class="brand">📸 Dipu's Memory Gallery</div>
+   <div class="pill">A little collection of happiness 💗</div>
+ </div>
+ <div class="heading">
+   <h1>Beautiful Moments of Dipu Singh</h1>
+   <p>Every picture has a story. Every smile is special.</p>
+ </div>
+
+ <div class="gallery-grid">
+   <div class="gallery-card">
+     <img class="zoomable" src="A.png" alt="Dipu Singh photo A" onclick="openPhoto(this.src)">
+     <p>Beautiful You 💗</p>
+   </div>
+   <div class="gallery-card">
+     <img class="zoomable" src="B.png" alt="Dipu Singh photo B" onclick="openPhoto(this.src)">
+     <p>Sweet Memories 🌸</p>
+   </div>
+   <div class="gallery-card">
+     <img class="zoomable" src="C.png" alt="Dipu Singh photo C" onclick="openPhoto(this.src)">
+     <p>That Lovely Smile ✨</p>
+   </div>
+   <div class="gallery-card">
+     <img class="zoomable" src="D.png" alt="Dipu Singh photo D" onclick="openPhoto(this.src)">
+     <p>Simply Special 🎀</p>
+   </div>
+   <div class="gallery-card">
+     <img class="zoomable" src="E.png" alt="Dipu Singh photo E" onclick="openPhoto(this.src)">
+     <p>The Birthday Star 👑</p>
+   </div>
+ </div>
+
+ <p class="gallery-note">
+   Five pictures, countless feelings. Keep smiling, Dipu Singh.
+   You deserve every beautiful thing in this world. 💕
+ </p>
+
+ <div class="next-row">
+   <button class="secondary" onclick="showScene('final')">← Back to Birthday Stage</button>
+   <button class="primary" onclick="celebrate()">Celebrate Again! 🎉</button>
+ </div>
+ <footer>MADE WITH LOVE · DIPU SINGH'S BEAUTY WORLD</footer>
+</section>
+
+</div>
+
+<!-- IMAGE VIEWER -->
+<div class="lightbox" id="lightbox" onclick="closePhoto()">
+  <button onclick="closePhoto()">×</button>
+  <img id="lightboxImage" src="" alt="Dipu Singh photo">
+</div>
+
+<audio id="music" loop>
+  <source src="assets/birthday-song.mp3" type="audio/mpeg">
+</audio>
+<button class="music-btn hidden" id="musicButton" onclick="toggleMusic()">♫</button>
+
+<script>
+/* SECRET DATE
+   Change this value if you want a different secret date.
+   The date is never displayed on the entry screen.
+*/
+const SECRET_DATE = "19/06/2026";
+
+/* ENTRY */
+function enterWorld(){
+  const entered = document.getElementById("dateInput").value.trim();
+
+  if(entered !== SECRET_DATE){
+    document.getElementById("gateError").innerText =
+      "Not quite! Try the special date again 💗";
+    return;
+  }
+
+  document.getElementById("gate").style.display="none";
+  document.getElementById("game").style.display="block";
+  document.getElementById("musicButton").classList.remove("hidden");
+  document.getElementById("music").play().catch(()=>{});
+  showScene("welcome");
+}
+
+document.getElementById("dateInput").addEventListener("keydown",e=>{
+  if(e.key==="Enter")enterWorld();
+});
+
+/* SCENE NAVIGATION */
+function showScene(id){
+  document.querySelectorAll(".scene").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+
+  const progress={
+    makeup:"progress1",
+    hair:"progress2",
+    fashion:"progress3",
+    accessories:"progress4"
+  };
+  if(progress[id]){
+    const width={makeup:"25%",hair:"50%",fashion:"75%",accessories:"100%"};
+    document.getElementById(progress[id]).style.width=width[id];
+  }
+  if(id==="final")syncFinal();
+}
+
+/* CARTOON CHARACTER */
+const girlIds=["girl1","girl2","girl3","girl4","finalGirl"];
+function getGirls(){
+  return girlIds.map(id=>document.getElementById(id));
+}
+function updateAll(fn){getGirls().forEach(g=>fn(g));}
+function markSelected(button){
+  button.parentElement.querySelectorAll("button").forEach(b=>b.classList.remove("selected"));
+  button.classList.add("selected");
+}
+
+/* MAKEUP */
+function lip(color,button){
+  updateAll(g=>{
+    g.classList.add("lipstick");
+    g.querySelector(".mouth").style.background=color;
+  });
+  document.getElementById("makeupMsg").innerText="💋 Gorgeous shade! Looking fabulous!";
+  markSelected(button);
+}
+function blush(){
+  updateAll(g=>g.classList.add("blush-on"));
+  document.getElementById("makeupMsg").innerText="🌸 Rosy cheeks activated!";
+}
+function sparkle(){
+  document.getElementById("makeupMsg").innerText="✨ Sparkle mode ON! You are shining!";
+  for(let i=0;i<15;i++)makeHeart();
+}
+
+/* HAIR */
+function hair(symbol,button){
+  updateAll(g=>{
+    g.classList.add("hair-on");
+    g.querySelector(".hair-style").innerText=symbol;
+  });
+  document.getElementById("hairMsg").innerText="💗 Perfect hairstyle!";
+  markSelected(button);
+}
+
+/* DRESS */
+function dress(cls,button){
+  updateAll(g=>{
+    g.classList.remove("dress-pink","dress-purple","dress-yellow","dress-blue");
+    g.classList.add(cls);
+  });
+  document.getElementById("dressMsg").innerText="👗 Outfit selected! What a lovely choice!";
+  markSelected(button);
+}
+
+/* ACCESSORIES */
+function accessory(cls,button){
+  updateAll(g=>g.classList.toggle(cls));
+  button.classList.toggle("selected");
+  document.getElementById("accessoryMsg").innerText="💎 Accessory added to your look!";
+}
+function perfume(button){
+  button.classList.toggle("selected");
+  document.getElementById("accessoryMsg").innerText="🌷 A little perfume, a little magic!";
+  for(let i=0;i<8;i++)makeHeart("🌸");
+}
+
+/* COPY SELECTED CARTOON LOOK TO FINAL CHARACTER */
+function syncFinal(){
+  const source=document.getElementById("girl4");
+  const target=document.getElementById("finalGirl");
+
+  const classes=[
+    "lipstick","blush-on","crown-on","necklace-on","earrings-on",
+    "hair-on","dress-pink","dress-purple","dress-yellow","dress-blue"
+  ];
+
+  classes.forEach(cls=>{
+    target.classList.toggle(cls,source.classList.contains(cls));
+  });
+
+  target.querySelector(".mouth").style.background=
+    source.querySelector(".mouth").style.background;
+
+  target.querySelector(".hair-style").innerText=
+    source.querySelector(".hair-style").innerText;
+}
+
+/* TRANSFORM CARTOON INTO E.PNG */
+function transformToDipu(){
+  const cover=document.getElementById("cover");
+  const cartoon=document.getElementById("cartoonFinal");
+  const photo=document.getElementById("finalPhoto");
+  const text=document.getElementById("finalText");
+
+  cover.classList.add("show");
+
+  setTimeout(()=>{
+    cover.classList.add("open");
+  },500);
+
+  setTimeout(()=>{
+    cartoon.style.display="none";
+    photo.classList.add("show");
+    cover.classList.remove("show","open");
+
+    text.innerHTML=`
+      <h2>Happy Birthday, Dipu Singh! 🎂</h2>
+      <p>The real birthday star has arrived! Stay beautiful and keep shining. 💗</p>
+      <button class="primary" onclick="celebrate()">Let's Celebrate! 🎉</button>
+    `;
+
+    celebrate();
+  },1600);
+}
+
+/* PHOTO GALLERY */
+function openPhoto(src){
+  document.getElementById("lightboxImage").src=src;
+  document.getElementById("lightbox").classList.add("show");
+}
+function closePhoto(){
+  document.getElementById("lightbox").classList.remove("show");
+}
+
+/* HEARTS AND CONFETTI */
+function makeHeart(symbol="💗"){
+  const el=document.createElement("div");
+  el.className="heart";
+  el.innerText=symbol;
+  el.style.left=Math.random()*90+"vw";
+  el.style.top=(50+Math.random()*40)+"vh";
+  el.style.fontSize=(18+Math.random()*20)+"px";
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),1600);
+}
+function celebrate(){
+  const symbols=["💗","🎉","✨","🌸","🎀","⭐","💖"];
+  for(let i=0;i<90;i++){
+    setTimeout(()=>{
+      const el=document.createElement("div");
+      el.className="confetti";
+      el.innerText=symbols[i%symbols.length];
+      el.style.left=Math.random()*100+"vw";
+      el.style.fontSize=(15+Math.random()*20)+"px";
+      el.style.setProperty("--duration",(3+Math.random()*3)+"s");
+      document.body.appendChild(el);
+      setTimeout(()=>el.remove(),6500);
+    },i*35);
+  }
+}
+
+/* MUSIC */
+function toggleMusic(){
+  const music=document.getElementById("music");
+  const btn=document.getElementById("musicButton");
+
+  if(music.paused){
+    music.play().catch(()=>{});
+    btn.innerText="♫";
+  }else{
+    music.pause();
+    btn.innerText="♪";
+  }
+}
+</script>
+
+</body>
+</html>
